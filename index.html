@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Is My Cat Fat? — The Official Tribunal</title>
+<meta name="description" content="Upload your cat. Receive a verdict. The internet's most chaotic and savage feline body composition tribunal. Free, ad-supported, deeply unserious." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=Caveat:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+  :root {
+    --pink: #ff5c8a;
+    --pink-dark: #e63b6e;
+    --orange: #ff8c42;
+    --yellow: #ffd166;
+    --cream: #fff5e1;
+    --ink: #1a0e2e;
+    --ink-soft: #4a3a6b;
+    --mint: #06d6a0;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-lg: 10px 10px 0 var(--ink);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Confetti background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, var(--pink) 0%, transparent 1.5%),
+      radial-gradient(circle at 80% 30%, var(--yellow) 0%, transparent 1%),
+      radial-gradient(circle at 20% 75%, var(--mint) 0%, transparent 1.2%),
+      radial-gradient(circle at 90% 85%, var(--orange) 0%, transparent 1.5%),
+      radial-gradient(circle at 50% 50%, var(--pink) 0%, transparent 0.8%),
+      radial-gradient(circle at 35% 15%, var(--yellow) 0%, transparent 0.9%),
+      radial-gradient(circle at 65% 60%, var(--mint) 0%, transparent 1%);
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────── */
+  .hero {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-top: 16px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--pink-dark);
+    margin-bottom: -10px;
+    transform: rotate(-3deg);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(48px, 12vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-shadow:
+      4px 4px 0 var(--pink),
+      8px 8px 0 var(--yellow);
+    margin-bottom: 24px;
+    transform: rotate(-1deg);
+  }
+
+  h1 .fat {
+    color: var(--pink-dark);
+    display: inline-block;
+    transform: rotate(2deg);
+    text-shadow:
+      4px 4px 0 var(--ink),
+      8px 8px 0 var(--yellow);
+  }
+
+  .hero-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin: 0 auto 16px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .hero-stat {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* ─── DROPZONE ──────────────────────────────────────── */
+  .dropzone {
+    border: 4px dashed var(--ink);
+    background: var(--cream);
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(0.5deg);
+    position: relative;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    background: #fff;
+    border-color: var(--pink-dark);
+    transform: rotate(-0.5deg) translate(-2px, -2px);
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+
+  .dropzone-emoji {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .dropzone-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .dropzone-hint {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  #fileInput { display: none; }
+
+  /* ─── PREVIEW & SUBMIT ──────────────────────────────── */
+  .preview {
+    display: none;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .preview.active { display: block; }
+
+  .preview img {
+    max-width: 100%;
+    max-height: 360px;
+    border: 4px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-1deg);
+    background: #fff;
+  }
+
+  .preview-tape {
+    display: inline-block;
+    background: var(--yellow);
+    padding: 4px 16px;
+    margin-bottom: -8px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    transform: rotate(-2deg);
+    border: 2px solid var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+
+  .judge-btn {
+    width: 100%;
+    padding: 24px;
+    background: var(--pink-dark);
+    color: #fff;
+    border: 4px solid var(--ink);
+    font-family: 'Bungee', sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .judge-btn:hover:not(:disabled) {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+    background: var(--pink);
+  }
+
+  .judge-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .judge-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* ─── LOADING ───────────────────────────────────────── */
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .loading.active { display: block; }
+
+  .loading-cat {
+    font-size: 80px;
+    display: inline-block;
+    animation: wobble 1.2s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.1); }
+  }
+
+  .loading-text {
+    font-family: 'Bungee', sans-serif;
+    font-size: 20px;
+    margin-top: 16px;
+    color: var(--ink);
+  }
+
+  .loading-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--pink-dark);
+    margin-top: 8px;
+  }
+
+  /* ─── RESULT ────────────────────────────────────────── */
+  .result {
+    display: none;
+    margin-top: 32px;
+  }
+
+  .result.active { display: block; animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  .verdict-card {
+    background: #fff;
+    border: 4px solid var(--ink);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .verdict-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: linear-gradient(
+      90deg,
+      var(--pink) 0%, var(--pink) 20%,
+      var(--orange) 20%, var(--orange) 40%,
+      var(--yellow) 40%, var(--yellow) 60%,
+      var(--mint) 60%, var(--mint) 80%,
+      var(--pink-dark) 80%, var(--pink-dark) 100%
+    );
+  }
+
+  .verdict-tier-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .verdict-tier {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(36px, 8vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .verdict-tier.tier-1 { color: var(--mint); }
+  .verdict-tier.tier-2 { color: #4cb963; }
+  .verdict-tier.tier-3 { color: var(--orange); }
+  .verdict-tier.tier-4 { color: var(--pink-dark); }
+  .verdict-tier.tier-5 { color: #8b1a3e; }
+
+  /* ─── 5-TIER METER ─────────────────────────────────── */
+  .tier-meter {
+    margin: 24px 0;
+  }
+
+  .tier-meter-track {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .tier-segment {
+    flex: 1;
+    height: 32px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+    color: transparent;
+  }
+
+  .tier-segment.active.tier-1 { background: var(--mint); }
+  .tier-segment.active.tier-2 { background: #4cb963; }
+  .tier-segment.active.tier-3 { background: var(--orange); }
+  .tier-segment.active.tier-4 { background: var(--pink-dark); color: #fff; }
+  .tier-segment.active.tier-5 { background: #8b1a3e; color: #fff; }
+
+  .tier-segment.active {
+    color: var(--ink);
+    transform: scale(1.05);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .tier-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ─── ROAST ─────────────────────────────────────────── */
+  .roast {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-style: dashed;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .roast::before {
+    content: '🔥';
+    position: absolute;
+    top: -16px;
+    left: 16px;
+    background: var(--cream);
+    padding: 0 8px;
+    font-size: 24px;
+  }
+
+  .roast-quote {
+    font-family: 'DM Sans', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .roast-attribution {
+    margin-top: 12px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--pink-dark);
+    text-align: right;
+  }
+
+  /* ─── EVIDENCE LIST ─────────────────────────────────── */
+  .evidence {
+    margin-top: 24px;
+  }
+
+  .evidence-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .evidence-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    margin-bottom: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .evidence-item:nth-child(odd) { background: #fef6e4; transform: rotate(0.3deg); }
+  .evidence-item:nth-child(even) { background: #ffeef4; transform: rotate(-0.3deg); }
+
+  .evidence-bullet {
+    color: var(--pink-dark);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── DISCLAIMER ────────────────────────────────────── */
+  .disclaimer {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    transform: rotate(-0.5deg);
+  }
+
+  .disclaimer strong {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SHARE ROW ─────────────────────────────────────── */
+  .share-row {
+    margin-top: 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    flex: 1;
+    min-width: 130px;
+    padding: 14px 16px;
+    background: var(--ink);
+    color: #fff;
+    border: 3px solid var(--ink);
+    font-family: 'Bungee', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .share-btn:hover:not(:disabled) {
+    background: var(--pink-dark);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .share-btn:disabled { opacity: 0.5; cursor: wait; }
+
+  .share-btn.secondary {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .share-btn.secondary:hover {
+    background: var(--yellow);
+  }
+
+  /* ─── ROAST AGAIN BUTTON ───────────────────────────── */
+  .roast-again {
+    margin-top: 16px;
+    width: 100%;
+    padding: 16px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 3px dashed var(--ink);
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+
+  .roast-again:hover:not(:disabled) {
+    background: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .roast-again:disabled { opacity: 0.5; cursor: wait; }
+
+  /* ─── ERROR ─────────────────────────────────────────── */
+  .error {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--pink-dark);
+    color: #fff;
+    border: 3px solid var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .error.active { display: block; }
+
+  /* ─── TOAST ─────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 24px;
+    border: 3px solid var(--ink);
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+    z-index: 100;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 4px 4px 0 var(--pink-dark);
+  }
+
+  .toast.active { transform: translateX(-50%) translateY(0); }
+
+  /* ─── HALL OF SHAME (recently judged) ──────────────── */
+  .section-divider {
+    margin: 64px 0 24px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1;
+    color: var(--ink);
+    text-shadow: 3px 3px 0 var(--yellow);
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  .section-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--pink-dark);
+    margin-top: 8px;
+  }
+
+  .hall-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width: 540px) {
+    .hall-grid { grid-template-columns: 1fr; }
+  }
+
+  .hall-card {
+    background: #fff;
+    border: 3px solid var(--ink);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .hall-card:nth-child(odd) { transform: rotate(-0.7deg); }
+  .hall-card:nth-child(even) { transform: rotate(0.7deg); }
+
+  .hall-card:hover {
+    transform: rotate(0) translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+
+  .hall-card-tier {
+    font-family: 'Bungee', sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .hall-card-tier.tier-1 { color: var(--mint); }
+  .hall-card-tier.tier-2 { color: #4cb963; }
+  .hall-card-tier.tier-3 { color: var(--orange); }
+  .hall-card-tier.tier-4 { color: var(--pink-dark); }
+  .hall-card-tier.tier-5 { color: #8b1a3e; }
+
+  .hall-card-quote {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .hall-card-meta {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  /* ─── AD SLOTS ──────────────────────────────────────── */
+  .ad-slot {
+    margin: 32px 0;
+    text-align: center;
+    padding: 8px 16px 16px;
+    background: rgba(26, 14, 46, 0.03);
+    border-top: 2px solid var(--ink-soft);
+    border-bottom: 2px solid var(--ink-soft);
+  }
+
+  .ad-slot-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    background: var(--cream);
+    padding: 4px 12px;
+    display: inline-block;
+    transform: translateY(-50%);
+    font-weight: 500;
+  }
+
+  .ad-slot-inner {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    border: 2px dashed var(--ink-soft);
+    background: #fff;
+    font-weight: 500;
+  }
+
+  .ad-slot-inner.in-content { min-height: 250px; }
+  .ad-slot-inner.leaderboard { min-height: 90px; }
+
+  /* Mobile sticky ad */
+  .ad-sticky-mobile {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 3px solid var(--ink);
+    padding: 6px 12px;
+    z-index: 50;
+    text-align: center;
+  }
+
+  .ad-sticky-mobile-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-family: 'Bungee', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    padding: 4px 8px;
+    line-height: 1;
+  }
+
+  .ad-sticky-mobile .ad-slot-label {
+    transform: none;
+    background: transparent;
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+
+  .ad-sticky-mobile .ad-slot-inner {
+    min-height: 50px;
+  }
+
+  @media (max-width: 768px) {
+    .ad-sticky-mobile { display: block; }
+    body.has-sticky-ad { padding-bottom: 90px; }
+  }
+
+  /* ─── EMAIL SIGNUP ─────────────────────────────────── */
+  .email-signup {
+    margin: 48px 0 32px;
+    padding: 28px 24px;
+    background: var(--ink);
+    color: #fff;
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--pink-dark);
+    text-align: center;
+    transform: rotate(0.5deg);
+  }
+
+  .email-signup-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .email-signup-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--yellow);
+    margin-bottom: 18px;
+  }
+
+  .email-signup-form {
+    display: flex;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .email-signup-input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    border-right: none;
+  }
+
+  .email-signup-input:focus { outline: none; }
+
+  .email-signup-btn {
+    padding: 12px 18px;
+    background: var(--pink-dark);
+    color: #fff;
+    border: 3px solid var(--ink);
+    font-family: 'Bungee', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.15s;
+  }
+
+  .email-signup-btn:hover { background: var(--pink); }
+
+  /* ─── FOOTER ────────────────────────────────────────── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 3px dashed var(--ink-soft);
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .footer-quote {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--pink-dark);
+    margin-bottom: 12px;
+  }
+
+  /* ─── HIDDEN SHARE CARD (rendered to PNG) ──────────── */
+  .share-card-render {
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    width: 1080px;
+    height: 1080px;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 60px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .share-card-render::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--pink) 0%, transparent 1.2%),
+      radial-gradient(circle at 85% 25%, var(--yellow) 0%, transparent 1%),
+      radial-gradient(circle at 22% 75%, var(--mint) 0%, transparent 1.1%),
+      radial-gradient(circle at 88% 82%, var(--orange) 0%, transparent 1.2%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .sc-header {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: var(--pink-dark);
+    margin-bottom: -8px;
+    transform: rotate(-3deg);
+    display: inline-block;
+  }
+
+  .sc-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 84px;
+    line-height: 0.9;
+    color: var(--ink);
+    text-shadow: 5px 5px 0 var(--pink), 10px 10px 0 var(--yellow);
+  }
+
+  .sc-title .fat {
+    color: var(--pink-dark);
+    text-shadow: 5px 5px 0 var(--ink), 10px 10px 0 var(--yellow);
+  }
+
+  .sc-image-wrap {
+    text-align: center;
+    margin: 16px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-image {
+    max-width: 100%;
+    max-height: 380px;
+    border: 6px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--ink);
+    transform: rotate(-1.5deg);
+  }
+
+  .sc-tape {
+    display: inline-block;
+    background: var(--yellow);
+    padding: 6px 20px;
+    margin-bottom: -10px;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    transform: rotate(-2deg);
+    border: 3px solid var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-verdict-block {
+    margin-top: 32px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-verdict-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .sc-verdict-tier {
+    font-family: 'Bungee', sans-serif;
+    font-size: 78px;
+    line-height: 1;
+    margin-bottom: 24px;
+    text-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .sc-verdict-tier.tier-1 { color: var(--mint); }
+  .sc-verdict-tier.tier-2 { color: #4cb963; }
+  .sc-verdict-tier.tier-3 { color: var(--orange); }
+  .sc-verdict-tier.tier-4 { color: var(--pink-dark); }
+  .sc-verdict-tier.tier-5 { color: #8b1a3e; }
+
+  .sc-roast {
+    font-family: 'DM Sans', sans-serif;
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 880px;
+    margin: 0 auto 16px;
+    font-weight: 500;
+  }
+
+  .sc-meter {
+    display: flex;
+    gap: 6px;
+    max-width: 600px;
+    margin: 24px auto 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-meter-seg {
+    flex: 1;
+    height: 36px;
+    border: 3px solid var(--ink);
+    background: #fff;
+  }
+
+  .sc-meter-seg.active.tier-1 { background: var(--mint); }
+  .sc-meter-seg.active.tier-2 { background: #4cb963; }
+  .sc-meter-seg.active.tier-3 { background: var(--orange); }
+  .sc-meter-seg.active.tier-4 { background: var(--pink-dark); }
+  .sc-meter-seg.active.tier-5 { background: #8b1a3e; }
+
+  .sc-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 3px dashed var(--ink);
+    text-align: center;
+    font-family: 'Bungee', sans-serif;
+    font-size: 22px;
+    color: var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+
+  .sc-footer .domain {
+    color: var(--pink-dark);
+  }
+
+  .sc-footer-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    text-transform: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-eyebrow">the official tribunal of</div>
+    <h1>Is My Cat <span class="fat">Fat?</span></h1>
+    <p class="hero-sub">Upload a photograph of your cat. Receive a brutal, honest verdict from a panel of zero qualified veterinarians. <strong>Free.</strong> Forever. Funded entirely by ads and shame.</p>
+    <p class="hero-stat">over 0 cats judged so far ✨</p>
+  </header>
+
+  <!-- ─── DROPZONE ────────────────────────────────────── -->
+  <div class="dropzone" id="dropzone">
+    <span class="dropzone-emoji">🐈‍⬛</span>
+    <div class="dropzone-title">Drop your cat here</div>
+    <div class="dropzone-hint">jpg · png · webp · max 5mb · cats only</div>
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+  </div>
+
+  <!-- ─── PREVIEW ─────────────────────────────────────── -->
+  <div class="preview" id="preview">
+    <div class="preview-tape">your suspect</div>
+    <img id="previewImg" alt="cat preview" />
+  </div>
+
+  <!-- ─── JUDGE BUTTON ───────────────────────────────── -->
+  <button class="judge-btn" id="judgeBtn" disabled>Pass Judgement →</button>
+  <div class="error" id="errorBox"></div>
+
+  <!-- ─── LOADING ─────────────────────────────────────── -->
+  <div class="loading" id="loading">
+    <div class="loading-cat">🐈</div>
+    <div class="loading-text">Examining the evidence...</div>
+    <div class="loading-sub" id="loadingSub">applying the calipers</div>
+  </div>
+
+  <!-- ─── RESULT ──────────────────────────────────────── -->
+  <section class="result" id="result">
+    <div class="verdict-card">
+
+      <div class="verdict-tier-eyebrow">▸ The Verdict ▸</div>
+      <div class="verdict-tier" id="verdictTier">—</div>
+
+      <div class="tier-meter">
+        <div class="tier-meter-track" id="meterTrack"></div>
+        <div class="tier-meter-labels">
+          <span>Svelte</span>
+          <span>Floof</span>
+          <span>Chonk</span>
+          <span>Heccin'</span>
+          <span>Absolute Unit</span>
+        </div>
+      </div>
+
+      <div class="roast">
+        <div class="roast-quote" id="roastQuote">—</div>
+        <div class="roast-attribution">— the unqualified panel</div>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-label">▸ Exhibits</div>
+        <div id="evidenceList"></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>The fine print.</strong> This is not veterinary advice. The internet does not know your cat. If you are genuinely worried about your cat's weight, please ask a real vet — they have actual scales and feelings.
+      </div>
+
+      <div class="share-row">
+        <button class="share-btn" id="downloadBtn">⬇ Save</button>
+        <button class="share-btn" id="copyImgBtn">⎘ Copy</button>
+        <button class="share-btn secondary" id="copyLinkBtn">🔗 Link</button>
+      </div>
+
+      <button class="roast-again" id="roastAgainBtn">↻ roast my cat differently</button>
+
+    </div>
+  </section>
+
+  <!-- ─── IN-RESULT AD ───────────────────────────────── -->
+  <div class="ad-slot" id="midAd" style="display: none;">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-inner in-content" data-ad-slot="post-verdict">
+      AdSense / Carbon · 300×250 or responsive
+    </div>
+  </div>
+
+  <!-- ─── HALL OF SHAME (return-visit + pageview hook) ─ -->
+  <div class="section-divider">
+    <div class="section-title">Hall of Shame</div>
+    <div class="section-sub">cats other people have submitted to us</div>
+  </div>
+  <div class="hall-grid" id="hallGrid"></div>
+
+  <!-- ─── AD ─────────────────────────────────────────── -->
+  <div class="ad-slot">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-inner leaderboard" data-ad-slot="mid-page">
+      AdSense / Carbon · 728×90 or responsive
+    </div>
+  </div>
+
+  <!-- ─── EMAIL SIGNUP ───────────────────────────────── -->
+  <div class="email-signup">
+    <div class="email-signup-title">Cat of the Week</div>
+    <div class="email-signup-sub">the most disrespected feline of the past 7 days, every Sunday</div>
+    <form class="email-signup-form" id="emailForm">
+      <input type="email" class="email-signup-input" id="emailInput" placeholder="your@email.com" required />
+      <button type="submit" class="email-signup-btn">in!</button>
+    </form>
+  </div>
+
+  <!-- ─── FOOTER AD ──────────────────────────────────── -->
+  <div class="ad-slot">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-inner leaderboard" data-ad-slot="footer">
+      AdSense / Carbon · 728×90 or responsive
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-quote">no cats were harmed in the making of this website</div>
+    <div style="margin-bottom: 16px; line-height: 2.4;">
+      <a href="is-my-cat-fat-guide.html" style="color: var(--ink-soft); text-decoration: underline; margin: 0 8px;">Is my cat fat? guide</a> ·
+      <a href="chonk-chart.html" style="color: var(--ink-soft); text-decoration: underline; margin: 0 8px;">The Chonk Chart</a>
+    </div>
+    <div>IsMyCatFat.com · made with love and zero veterinary credentials</div>
+    <div>© MMXXVI · free forever · ad-supported · do not show this to your cat</div>
+  </footer>
+
+</div>
+
+<!-- ─── MOBILE STICKY AD ─────────────────────────────── -->
+<div class="ad-sticky-mobile" id="stickyAd">
+  <button class="ad-sticky-mobile-close" id="stickyAdClose" aria-label="Close ad">×</button>
+  <span class="ad-slot-label">Advertisement</span>
+  <div class="ad-slot-inner" data-ad-slot="sticky-mobile">
+    AdSense · 320×50 mobile banner
+  </div>
+</div>
+
+<!-- ─── TOAST ─────────────────────────────────────────── -->
+<div class="toast" id="toast">—</div>
+
+<!-- ─── HIDDEN SHARE CARD ────────────────────────────── -->
+<div class="share-card-render" id="shareCard">
+  <div class="sc-header">
+    <div class="sc-eyebrow">the official verdict on</div>
+    <div class="sc-title">Is My Cat <span class="fat">Fat?</span></div>
+  </div>
+
+  <div class="sc-image-wrap">
+    <div class="sc-tape">the suspect</div><br>
+    <img id="scImg" class="sc-image" />
+  </div>
+
+  <div class="sc-verdict-block">
+    <div class="sc-verdict-eyebrow">▸ Tier ▸</div>
+    <div class="sc-verdict-tier" id="scTier">—</div>
+    <div class="sc-roast" id="scRoast">—</div>
+    <div class="sc-meter" id="scMeter"></div>
+  </div>
+
+  <div class="sc-footer">
+    <span class="domain">IsMyCatFat.com</span>
+    <div class="sc-footer-tag">judge a cat yourself ↗</div>
+  </div>
+</div>
+
+<script>
+// ─── CONSTANTS ──────────────────────────────────────────
+const TIERS = [
+  { num: 1, name: 'Svelte', label: 'svelte' },
+  { num: 2, name: 'Floof', label: 'floof' },
+  { num: 3, name: 'Chonk', label: 'chonk' },
+  { num: 4, name: "Heccin' Chonker", label: 'heccin' },
+  { num: 5, name: 'Absolute Unit', label: 'absolute unit' }
+];
+
+const TIER_TITLES = {
+  1: 'SVELTE',
+  2: 'FLOOF',
+  3: 'CHONK',
+  4: "HECCIN' CHONKER",
+  5: 'ABSOLUTE UNIT'
+};
+
+const LOADING_PHRASES = [
+  'applying the calipers',
+  'consulting the loaf charts',
+  'measuring the fluff-to-mass ratio',
+  'comparing to known specimens',
+  'reviewing footage frame by frame',
+  "asking the cat's opinion (no answer)",
+  'cross-referencing the chonk database',
+  "estimating biscuit-making capacity"
+];
+
+const HALL_OF_SHAME = [
+  { tier: 5, name: 'Mr. Pickles', quote: 'This is not a cat. This is a planet that purrs.', time: '8 minutes ago' },
+  { tier: 4, name: 'Whiskers III', quote: 'When he sits down he forms a small mountain range.', time: '23 minutes ago' },
+  { tier: 2, name: 'Luna', quote: 'A confident floof. Knows her angles. Respect.', time: '41 minutes ago' },
+  { tier: 5, name: 'Dr. Bonkers', quote: 'I have looked into the abyss and the abyss is shaped like a beanbag chair.', time: '1 hour ago' },
+  { tier: 3, name: 'Steve', quote: 'A perfectly serviceable chonk. Steve is doing his best.', time: '2 hours ago' },
+  { tier: 1, name: 'Kiko', quote: 'Suspiciously svelte. Did you feed her? When was that?', time: '2 hours ago' },
+  { tier: 4, name: 'Sir Reginald', quote: 'Two distinct chins. Possibly a third forming.', time: '3 hours ago' },
+  { tier: 5, name: 'Beans', quote: 'Beans is no longer a cat. Beans is a way of life.', time: '4 hours ago' }
+];
+
+// ─── STATE ──────────────────────────────────────────────
+let imageData = null;
+let imageMediaType = null;
+let lastResult = null;
+
+// ─── ELEMENTS ───────────────────────────────────────────
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const previewImg = document.getElementById('previewImg');
+const judgeBtn = document.getElementById('judgeBtn');
+const errorBox = document.getElementById('errorBox');
+const loading = document.getElementById('loading');
+const loadingSub = document.getElementById('loadingSub');
+const result = document.getElementById('result');
+const toast = document.getElementById('toast');
+
+// ─── HELPERS ────────────────────────────────────────────
+function showError(msg) {
+  errorBox.textContent = msg;
+  errorBox.classList.add('active');
+  setTimeout(() => errorBox.classList.remove('active'), 6000);
+}
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('active');
+  setTimeout(() => toast.classList.remove('active'), 2200);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+// ─── FILE HANDLING ──────────────────────────────────────
+dropzone.addEventListener('click', () => fileInput.click());
+
+dropzone.addEventListener('dragover', e => {
+  e.preventDefault();
+  dropzone.classList.add('dragover');
+});
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+
+function handleFile(file) {
+  errorBox.classList.remove('active');
+  if (!file.type.match(/^image\/(jpeg|png|webp)$/)) {
+    showError('that needs to be a JPG, PNG, or WEBP. no exceptions.');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showError('image is too big. crop your massive cat.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const dataUrl = e.target.result;
+    imageData = dataUrl.split(',')[1];
+    imageMediaType = file.type;
+    previewImg.src = dataUrl;
+    preview.classList.add('active');
+    judgeBtn.disabled = false;
+    result.classList.remove('active');
+    document.getElementById('midAd').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── LOADING ANIMATION ──────────────────────────────────
+let loadingInterval = null;
+function startLoading() {
+  loading.classList.add('active');
+  result.classList.remove('active');
+  let i = 0;
+  loadingSub.textContent = LOADING_PHRASES[0];
+  loadingInterval = setInterval(() => {
+    i = (i + 1) % LOADING_PHRASES.length;
+    loadingSub.textContent = LOADING_PHRASES[i];
+  }, 1400);
+}
+function stopLoading() {
+  loading.classList.remove('active');
+  if (loadingInterval) clearInterval(loadingInterval);
+}
+
+// ─── CLAUDE API CALL ────────────────────────────────────
+async function judgeCat() {
+  if (!imageData) return;
+  errorBox.classList.remove('active');
+  startLoading();
+  judgeBtn.disabled = true;
+
+  const prompt = `You are an unqualified, sharp-tongued internet panel of cat critics. The user has uploaded a photograph of their cat for honest, savage judgement on its body composition.
+
+YOUR JOB: Assess the cat's chonk level on a 5-tier scale and produce a brutal but loving roast.
+
+THE 5 TIERS:
+1 = "Svelte" (genuinely lean, athletic, possibly underweight)
+2 = "Floof" (healthy, possibly fluffy, may LOOK chonky but is actually fine)
+3 = "Chonk" (mildly overweight, classic chonky cat, room for improvement)
+4 = "Heccin' Chonker" (significantly overweight, multiple chins, distinct rolls)
+5 = "Absolute Unit" (legendary mass, structural concerns, gravitationally significant)
+
+IMPORTANT RULES:
+- If the image is NOT a cat, return tier 0 with verdict "Not A Cat" and a savage roast about what they uploaded instead
+- Be FUNNY first, accurate second. This is internet humor, not a vet visit
+- Roast WITH affection, never cruel — make people want to share, not delete
+- Reference what you actually see (markings, pose, expression, surroundings) — specific is funnier than generic
+- The cat's confidence and aura matter as much as size
+- Variation in tone: sometimes write like a sports commentator, sometimes like a critic, sometimes like a poet, sometimes like a noir detective
+- Don't be repetitive — every roast should feel fresh
+
+RESPOND ONLY with JSON, no markdown, no preamble:
+{
+  "tier": <integer 1-5, or 0 if not a cat>,
+  "tier_name": "<one of: Svelte, Floof, Chonk, Heccin' Chonker, Absolute Unit, or Not A Cat>",
+  "roast": "<one savage but affectionate roast, 2-4 sentences, varied in tone — make this MEMORABLE and screenshot-worthy>",
+  "exhibits": [
+    "<short specific observation, e.g. 'Exhibit A: The chin situation'>",
+    "<short specific observation>",
+    "<short specific observation>"
+  ]
+}`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: imageMediaType, data: imageData } },
+            { type: "text", text: prompt }
+          ]
+        }]
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`api returned ${response.status}`);
+    }
+
+    const data = await response.json();
+    const text = data.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
+    const cleaned = text.replace(/```json|```/g, '').trim();
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error('could not parse response');
+    const verdict = JSON.parse(match[0]);
+
+    renderResult(verdict);
+  } catch (err) {
+    showError(`the panel got distracted. try again? (${err.message})`);
+  } finally {
+    stopLoading();
+    judgeBtn.disabled = false;
+  }
+}
+
+// ─── RENDER ─────────────────────────────────────────────
+function renderResult(verdict) {
+  lastResult = verdict;
+
+  const tier = Math.max(0, Math.min(5, verdict.tier || 0));
+  const tierName = verdict.tier_name || (TIERS[tier - 1] ? TIERS[tier - 1].name : 'Unjudged');
+
+  // Render verdict tier (with special "not a cat" handling)
+  const verdictEl = document.getElementById('verdictTier');
+  verdictEl.textContent = tierName.toUpperCase();
+  verdictEl.className = 'verdict-tier';
+  if (tier >= 1 && tier <= 5) {
+    verdictEl.classList.add(`tier-${tier}`);
+  }
+
+  // Render meter
+  const track = document.getElementById('meterTrack');
+  track.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'tier-segment';
+    seg.textContent = i;
+    if (tier >= 1 && i <= tier) {
+      seg.classList.add('active');
+      seg.classList.add(`tier-${tier}`);
+    }
+    track.appendChild(seg);
+  }
+
+  // Roast
+  document.getElementById('roastQuote').textContent = verdict.roast || 'no roast available';
+
+  // Exhibits
+  const evidenceList = document.getElementById('evidenceList');
+  evidenceList.innerHTML = '';
+  (verdict.exhibits || []).forEach(ex => {
+    const div = document.createElement('div');
+    div.className = 'evidence-item';
+    div.innerHTML = `<span class="evidence-bullet">▸</span><span>${escapeHtml(ex)}</span>`;
+    evidenceList.appendChild(div);
+  });
+
+  result.classList.add('active');
+  document.getElementById('midAd').style.display = '';
+
+  setTimeout(() => {
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ─── HALL OF SHAME ─────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function populateHall() {
+  const grid = document.getElementById('hallGrid');
+  grid.innerHTML = '';
+  shuffle(HALL_OF_SHAME).slice(0, 6).forEach(item => {
+    const card = document.createElement('a');
+    card.className = 'hall-card';
+    card.href = '#';
+    card.innerHTML = `
+      <div class="hall-card-tier tier-${item.tier}">${TIER_TITLES[item.tier]}</div>
+      <div class="hall-card-quote">"${escapeHtml(item.quote)}"</div>
+      <div class="hall-card-meta">— on ${escapeHtml(item.name)}, ${item.time}</div>
+    `;
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      showToast('drop your own cat above to see a verdict 👆');
+      document.getElementById('dropzone').scrollIntoView({ behavior: 'smooth' });
+    });
+    grid.appendChild(card);
+  });
+}
+populateHall();
+
+// ─── SHARE CARD ────────────────────────────────────────
+function populateShareCard() {
+  if (!lastResult) return;
+  const tier = Math.max(0, Math.min(5, lastResult.tier || 0));
+  const tierName = lastResult.tier_name || (TIERS[tier - 1] ? TIERS[tier - 1].name : 'Unjudged');
+
+  document.getElementById('scImg').src = previewImg.src;
+
+  const tierEl = document.getElementById('scTier');
+  tierEl.textContent = tierName.toUpperCase();
+  tierEl.className = 'sc-verdict-tier';
+  if (tier >= 1 && tier <= 5) tierEl.classList.add(`tier-${tier}`);
+
+  let roast = lastResult.roast || '';
+  if (roast.length > 200) roast = roast.slice(0, 197).trim() + '…';
+  document.getElementById('scRoast').textContent = `"${roast}"`;
+
+  const meter = document.getElementById('scMeter');
+  meter.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'sc-meter-seg';
+    if (tier >= 1 && i <= tier) {
+      seg.classList.add('active');
+      seg.classList.add(`tier-${tier}`);
+    }
+    meter.appendChild(seg);
+  }
+}
+
+async function renderCardToCanvas() {
+  populateShareCard();
+  // Wait a frame for image to settle
+  await new Promise(r => setTimeout(r, 100));
+  const card = document.getElementById('shareCard');
+  return await html2canvas(card, {
+    backgroundColor: '#fff5e1',
+    scale: 1,
+    width: 1080,
+    height: 1080,
+    windowWidth: 1080,
+    windowHeight: 1080,
+    logging: false,
+    useCORS: true
+  });
+}
+
+document.getElementById('downloadBtn').addEventListener('click', async (e) => {
+  if (!lastResult) return;
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const canvas = await renderCardToCanvas();
+    const link = document.createElement('a');
+    link.download = `my-cat-is-${(lastResult.tier_name || 'judged').toLowerCase().replace(/\W/g, '-')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('saved!');
+  } catch (err) {
+    showToast('save failed — try again');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('copyImgBtn').addEventListener('click', async (e) => {
+  if (!lastResult) return;
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const canvas = await renderCardToCanvas();
+    canvas.toBlob(async (blob) => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('copied! go paste it somewhere');
+      } catch (err) {
+        showToast('clipboard not supported — try save');
+      }
+      btn.disabled = false;
+    }, 'image/png');
+  } catch (err) {
+    showToast('copy failed');
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+  // Just copy the home URL — actual unique URLs would need a backend for image hosting
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast('link copied — share the chaos');
+  } catch (err) {
+    showToast('copy failed');
+  }
+});
+
+// ─── ROAST AGAIN ────────────────────────────────────────
+document.getElementById('roastAgainBtn').addEventListener('click', () => {
+  if (!imageData) return;
+  judgeCat();
+});
+
+// ─── EMAIL SIGNUP ──────────────────────────────────────
+document.getElementById('emailForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email) return;
+  showToast('youre in! see you sunday');
+  document.getElementById('emailInput').value = '';
+});
+
+// ─── STICKY AD ─────────────────────────────────────────
+const stickyAd = document.getElementById('stickyAd');
+document.getElementById('stickyAdClose').addEventListener('click', () => {
+  stickyAd.style.display = 'none';
+  document.body.classList.remove('has-sticky-ad');
+});
+if (window.matchMedia('(max-width: 768px)').matches) {
+  document.body.classList.add('has-sticky-ad');
+}
+
+// ─── BIND ───────────────────────────────────────────────
+judgeBtn.addEventListener('click', judgeCat);
+</script>
+
+</body>
+</html>
